@@ -1,0 +1,228 @@
+:root {
+  --ink: #1e1a16;
+  --wine: #722424;
+  --wine-dark: #481414;
+  --gold: #c49a45;
+  --gold-pale: #e8d6aa;
+  --parchment: #f3ead7;
+  --paper: rgba(255, 252, 244, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Sylfaen", "Noto Serif Georgian", Georgia, serif;
+  color: var(--ink);
+  line-height: 1.75;
+  padding: 3rem 1.25rem;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(196, 154, 69, 0.18),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(114, 36, 36, 0.12),
+      transparent 28rem
+    ),
+    linear-gradient(rgba(86, 58, 38, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 58, 38, 0.035) 1px, transparent 1px),
+    var(--parchment);
+  background-size:
+    auto,
+    auto,
+    24px 24px,
+    24px 24px,
+    auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+  padding: 1.8rem 3.5rem 1.5rem;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(100%, 620px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero::before {
+  top: 0;
+}
+.hero::after {
+  bottom: 0;
+}
+
+.eyebrow {
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: var(--wine-dark);
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0.35rem 0;
+}
+
+.subtitle {
+  color: #67584a;
+  font-size: 1.08rem;
+  font-style: italic;
+}
+
+.ornament {
+  display: block;
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1;
+  margin: 0.8rem 0;
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.6rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(196, 154, 69, 0.06), transparent 45%),
+    var(--paper);
+  border: 1px solid rgba(114, 36, 36, 0.15);
+  border-radius: 2px;
+  padding: 2.1rem 1.8rem 1.65rem;
+  box-shadow: 0 12px 35px rgba(64, 44, 25, 0.1);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(196, 154, 69, 0.22);
+  pointer-events: none;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(196, 154, 69, 0.35);
+  transform: rotate(45deg);
+}
+
+.card:hover {
+  transform: translateY(-8px) rotate(-0.35deg);
+  box-shadow: 0 20px 45px rgba(64, 44, 25, 0.16);
+}
+
+.card h2 {
+  color: var(--wine);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #9a742f;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  margin: 0.35rem 0 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--gold-pale);
+  width: 100%;
+}
+
+.card p {
+  color: #493e33;
+  font-size: 1.02rem;
+  margin-bottom: 1.35rem;
+  text-align: justify;
+}
+
+.traits {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.traits li {
+  background: rgba(114, 36, 36, 0.07);
+  color: var(--wine);
+  font-size: 0.82rem;
+  padding: 0.35rem 0.72rem;
+  border: 1px solid rgba(114, 36, 36, 0.12);
+  border-radius: 999px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 3.8rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid rgba(196, 154, 69, 0.55);
+  color: #756553;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 1.25rem 0.75rem;
+  }
+  .hero {
+    padding-inline: 1rem;
+    margin-bottom: 2.25rem;
+  }
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding-inline: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
